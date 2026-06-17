@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+            font-family: sans-serif;
+        }
+
+        /* Envelope Container */
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: #ff6b81;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Envelope Flap */
+        .envelope-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #ff4757;
+            transform-origin: top;
+            transition: transform 0.4s ease;
+            z-index: 3;
+        }
+
+        /* Heart Button */
+        .heart-btn {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ffffff;
+            transform: rotate(-45deg);
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .heart-btn::before,
+        .heart-btn::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #ffffff;
+            border-radius: 50%;
+        }
+
+        .heart-btn::before { top: -25px; left: 0; }
+        .heart-btn::after { left: 25px; top: 0; }
+
+        .heart-btn span {
+            transform: rotate(45deg);
+            font-size: 11px;
+            color: #ff4757;
+            font-weight: bold;
+            position: relative;
+            z-index: 11;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .heart-btn:hover {
+            transform: rotate(-45deg) scale(1.1);
+        }
+
+        /* Open State Animations */
+        .envelope-wrapper.open::before {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-wrapper.fade-out {
+            opacity: 0;
+            transform: scale(0.8) translateY(-50px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+        <div class="heart-btn">
+            <span>Open</span>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const envelope = document.getElementById('envelope');
+            
+            // 1. Animate the envelope opening
+            envelope.classList.add('open');
+
+            // 2. Fade out and redirect to the letter page after 600ms
+            setTimeout(() => {
+                envelope.classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = 'letter.html'; // Redirects to your letter file
+                }, 400);
+            }, 600);
+        }
+    </script>
+</body>
+</html>
